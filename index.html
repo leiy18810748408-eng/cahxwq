@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160f27">
+  <title>长安幻想 · 100级装备打造</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <style>
+    :root { color-scheme: dark; background:#0c0817; }
+    html, body { margin:0; min-height:100%; }
+    body {
+      min-height:100vh;
+      padding:24px;
+      background:radial-gradient(120% 80% at 50% 0%, #1c1230 0%, #0c0817 62%, #07040d 100%);
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      box-sizing:border-box;
+    }
+    #cahx-forge { width:100%; max-width:560px; }
+    .cf-screen { width:100%; }
+    .cf-screen .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media (max-width:560px) { body { padding:0; } #cahx-forge .cf-screen { border-radius:0; min-height:100vh; } }
+    @media (max-width:520px) {
+      html, body { width:100%; height:100%; min-height:0; overflow:hidden; }
+      body { height:100vh; height:100dvh; }
+      #cahx-forge { height:100%; }
+      #cahx-forge .cf-screen { min-height:0; }
+    }
+  </style>
+</head>
+<body><div id="cahx-forge">
+
+<div class="cf-screen">
+  <div class="cf-top">
+    <div class="cf-title"><span class="cf-logo">装</span><div><span>装备</span><b>打造</b></div></div>
+    <div class="cf-cur">
+      <span><i data-lucide="hammer" aria-hidden="true"></i><b id="cf-hammer" class="tabular-nums">1,019</b></span>
+      <span><i data-lucide="coins" aria-hidden="true"></i><b class="tabular-nums">555.8万</b></span>
+      <span><i data-lucide="gem" aria-hidden="true"></i><b class="tabular-nums">12,501</b></span>
+    </div>
+  </div>
+  <div class="cf-slots" role="group" aria-label="选择装备部位"></div>
+  <div class="cf-panel">
+    <div class="cf-panel-head">
+      <h3>装备重置</h3>
+      <button type="button" class="cf-eye" id="cf-eye" aria-expanded="false" aria-controls="cf-range" aria-label="查看白字范围与可出技能"><i data-lucide="eye" aria-hidden="true"></i></button>
+    </div>
+    <div class="cf-compare">
+      <article class="cf-item" id="cf-cur-card" aria-label="当前穿戴"></article>
+      <div class="cf-mid"><div class="cf-mid-ic"><i data-lucide="hammer" aria-hidden="true"></i></div><span>锻兵阁</span></div>
+      <article class="cf-item is-empty" id="cf-new-card" aria-live="polite"><span>请重置装备</span></article>
+    </div>
+    <div class="cf-probs" aria-label="打造概率：神50%，珍46%，异化4%">
+      <span><i class="p1"></i>50%</span><span><i class="p2"></i>46%</span><span><i class="p3"></i>异 4%</span>
+    </div>
+    <div class="cf-range" id="cf-range" hidden></div>
+  </div>
+  <div class="cf-bottom">
+
+    <div class="cf-actions">
+      <button type="button" class="cf-btn primary" id="cf-reset">重置</button>
+    </div>
+  </div>
+  <div class="cf-toast" id="cf-toast" role="status" aria-live="polite"></div>
+</div>
+
+</div>
+  <script src="https://unpkg.com/lucide@1.17.0/dist/umd/lucide.min.js"></script>
+  <script src="./assets/app.js"></script>
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons({ attrs: { width: 14, height: 14 } });
+    }
+  </script>
+</body>
+</html>
